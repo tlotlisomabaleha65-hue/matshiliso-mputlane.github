@@ -1,0 +1,866 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Cinzel:wght@400&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<style>
+
+/* COLORS */
+:root {
+  --dark: #09050a;
+  --dark2: #110810;
+  --pink: #d4637a;
+  --pink2: #e8849a;
+  --pink3: #f5b8c8;
+  --gold: #c9a252;
+  --white: #f7ede8;
+  --gray: #8a7a78;
+  --line: rgba(212,99,122,0.22);
+}
+
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: #ddd0cc;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--pink); }
+
+/* TOP NAV BAR */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  transition: background 0.4s;
+}
+nav.solid {
+  background: rgba(9,5,10,0.95);
+  border-bottom: 1px solid var(--line);
+}
+.nav-row {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: var(--pink2);
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.on { color: var(--pink3); }
+
+/* GOLD LINE DIVIDER */
+.line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.line span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.line i { color: var(--gold); font-style: normal; font-size: 0.5rem; }
+
+/* SMALL LABEL ABOVE HEADINGS */
+.label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+/* BIG HEADING STYLE */
+.big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+}
+.big em {
+  font-style: italic;
+  color: var(--pink2);
+}
+
+/* PHOTO BOX */
+.photo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s;
+}
+.photo:hover img { transform: scale(1.04); }
+.photo .no-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: rgba(212,99,122,0.06);
+  color: var(--gray);
+}
+.photo .no-img span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+/* PINK BUTTON */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.5rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-pink {
+  background: linear-gradient(135deg, var(--pink), #b84060);
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(212,99,122,0.4);
+}
+.btn-pink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(212,99,122,0.6);
+}
+.btn-clear {
+  border: 1px solid var(--line);
+  color: var(--gray);
+}
+.btn-clear:hover { border-color: var(--pink); color: var(--pink3); }
+
+/* BOTTOM BUTTONS ROW */
+.btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 3rem 0 5rem;
+}
+
+/* SCROLL REVEAL */
+.show {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.show.d1 { transition-delay: 0.15s; }
+.show.d2 { transition-delay: 0.3s; }
+.show.d3 { transition-delay: 0.45s; }
+.show.d4 { transition-delay: 0.6s; }
+.show.yes { opacity: 1; transform: none; }
+
+/* ===========================
+   PAGE 1 — HOME
+   =========================== */
+#home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--dark);
+}
+.home-words {
+  padding: 9rem 4rem 5rem 7rem;
+  position: relative;
+}
+.home-words::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 0 50%, rgba(212,99,122,0.08), transparent);
+  pointer-events: none;
+}
+.home-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--white);
+}
+.home-title .t1 { display: block; }
+.home-title .t2 {
+  display: block;
+  font-style: italic;
+  color: var(--pink2);
+}
+.home-title .t3 {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  color: var(--gold);
+  margin-top: 0.3rem;
+}
+.home-quote {
+  font-style: italic;
+  color: var(--gray);
+  font-size: 1rem;
+  max-width: 380px;
+  border-left: 2px solid var(--pink);
+  padding-left: 1rem;
+  margin-top: 0.5rem;
+}
+.home-btns {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.home-pic {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--dark2);
+}
+.home-pic::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to right, var(--dark) 0%, transparent 30%);
+  pointer-events: none;
+}
+.home-pic .photo {
+  width: 100%;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+}
+.home-pic .photo .no-img { height: 100%; }
+
+/* ===========================
+   PAGE 2 — BEAUTY
+   =========================== */
+#beauty {
+  min-height: 100vh;
+  background: var(--dark2);
+  padding: 8rem 7rem 0;
+}
+.beauty-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+.beauty-grid .photo { width: 100%; height: 560px; }
+.beauty-quote {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: var(--pink2);
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+.beauty-text p { color: var(--gray); margin-bottom: 1.2rem; }
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.card {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  background: rgba(212,99,122,0.04);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 40px rgba(212,99,122,0.2);
+}
+.card-icon { font-size: 1.2rem; margin-bottom: 0.4rem; }
+.card h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--pink3);
+  margin-bottom: 0.3rem;
+}
+.card p { font-size: 0.88rem; color: var(--gray); margin: 0; }
+
+/* ===========================
+   PAGE 3 — MOMENTS
+   =========================== */
+#moments {
+  min-height: 100vh;
+  background: #0e0610;
+  padding: 8rem 7rem 0;
+}
+.moments-top {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: 4rem;
+}
+.moments-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  padding-bottom: 3rem;
+}
+.moments-grid .photo { width: 100%; height: 500px; }
+.moment-words h3 {
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+.moment-words p { color: var(--gray); margin-bottom: 1rem; }
+.love-list { list-style: none; margin-top: 1.5rem; }
+.love-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--gray);
+  font-size: 0.98rem;
+}
+.love-list li:last-child { border: none; }
+.love-list .dot { color: var(--gold); font-size: 0.5rem; margin-top: 0.7rem; }
+.love-list strong {
+  color: var(--pink3);
+  font-weight: 400;
+  font-style: italic;
+  display: block;
+}
+
+/* ===========================
+   PAGE 4 — MY WORLD
+   =========================== */
+#world {
+  min-height: 100vh;
+  background: var(--dark);
+  padding: 8rem 7rem 0;
+}
+.world-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  padding-bottom: 3rem;
+}
+.world-words { order: 1; }
+.world-pic   { order: 2; }
+.world-pic .photo {
+  width: 100%;
+  height: 580px;
+  transform: rotate(1.5deg);
+  transition: transform 0.5s;
+}
+.world-pic .photo:hover { transform: rotate(0deg); }
+.world-words blockquote {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  color: var(--pink2);
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+}
+.world-words p { color: var(--gray); margin-bottom: 1rem; }
+.numbers {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.num { text-align: center; flex: 1; }
+.num-big {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  color: var(--pink);
+  line-height: 1;
+}
+.num-text {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.3rem;
+}
+
+/* ===========================
+   PAGE 5 — FOREVER
+   =========================== */
+#forever {
+  min-height: 100vh;
+  background: var(--dark2);
+  padding: 8rem 7rem 0;
+}
+.forever-wrap { max-width: 1100px; margin: 0 auto; }
+.forever-top {
+  text-align: center;
+  padding-bottom: 4rem;
+}
+.forever-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  padding-bottom: 3rem;
+}
+.forever-body .photo {
+  width: 100%;
+  height: 600px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.6), 0 0 60px rgba(212,99,122,0.2);
+}
+.letter {
+  border: 1px solid var(--line);
+  background: rgba(212,99,122,0.04);
+  padding: 2.5rem 2.5rem 3rem;
+  position: relative;
+}
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201,162,82,0.1);
+  pointer-events: none;
+}
+.letter-top {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.1rem;
+  color: var(--gold);
+  display: block;
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+.letter h3 {
+  font-style: italic;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.letter p { color: var(--gray); margin-bottom: 1rem; font-size: 1rem; }
+.letter-sign {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.9rem;
+  color: var(--pink2);
+  display: block;
+  text-align: right;
+  margin-top: 2rem;
+}
+.forever-end {
+  text-align: center;
+  padding: 4rem 0 6rem;
+}
+.forever-end h3 {
+  font-style: italic;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1.8rem;
+  border-top: 1px solid var(--line);
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--gray);
+  text-transform: uppercase;
+  background: var(--dark);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  #home { grid-template-columns: 1fr; }
+  .home-words { padding: 7rem 1.5rem 3rem; text-align: center; }
+  .home-quote { margin: 1rem auto 0; }
+  .home-btns { justify-content: center; }
+  .home-pic { height: 55vw; min-height: 280px; }
+  #beauty, #moments, #world, #forever { padding: 6rem 1.5rem 0; }
+  .beauty-grid, .moments-grid, .world-grid, .forever-body { grid-template-columns: 1fr; gap: 2.5rem; }
+  .beauty-grid .photo, .moments-grid .photo, .forever-body .photo { height: 300px; }
+  .world-pic .photo { height: 300px; }
+  .world-words { order: 2; }
+  .world-pic   { order: 1; }
+  .cards { grid-template-columns: 1fr; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav id="nav">
+  <div class="nav-row">
+    <span class="nav-logo">My Love</span>
+    <ul class="nav-links">
+      <li><a href="#home"    data-s="home"    class="on">Home</a></li>
+      <li><a href="#beauty"  data-s="beauty"      >Beauty</a></li>
+      <li><a href="#moments" data-s="moments"     >Moments</a></li>
+      <li><a href="#world"   data-s="world"        >My World</a></li>
+      <li><a href="#forever" data-s="forever"      >Forever</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==============================
+     PAGE 1 — HOME
+     ============================== -->
+<section id="home">
+  <div class="home-words">
+    <span class="label show">A Love Story</span>
+    <h1 class="home-title show d1">
+      <span class="t1">She Is</span>
+      <span class="t2">My Everything</span>
+      <span class="t3">My Forever</span>
+    </h1>
+    <div class="line show d2"><span></span><i>◆ ◆ ◆</i><span></span></div>
+    <p class="home-quote show d3">
+      "In all the world, there is no heart for me like yours."
+    </p>
+    <div class="home-btns show d4">
+      <a href="#beauty"  class="btn btn-pink">See Her Beauty ♥</a>
+      <a href="#forever" class="btn btn-clear">Read My Letter</a>
+    </div>
+  </div>
+
+  <div class="home-pic">
+    <!-- PUT YOUR FIRST PHOTO HERE — name it photo1.jpg -->
+    <div class="photo">
+      <img src="Pic4.jpeg" alt="My Love"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="no-img" style="display:none">
+        <div style="font-size:2.5rem;opacity:0.4">📷</div>
+        <span>Add photo1.jpg here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     PAGE 2 — BEAUTY
+     ============================== -->
+<section id="beauty">
+  <div class="beauty-grid">
+
+    <!-- PHOTO -->
+    <div class="show">
+      <div class="photo">
+        <!-- PUT YOUR SECOND PHOTO HERE — name it photo2.jpg -->
+        <img src="Pic2.jpeg" alt="Her Beauty"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="no-img" style="display:none">
+          <div style="font-size:2.5rem;opacity:0.4">📷</div>
+          <span>Add photo2.jpg here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXT -->
+    <div class="beauty-text">
+      <span class="label show">Chapter Two</span>
+      <h2 class="big show d1">Her <em>Beauty</em></h2>
+      <div class="line show d2"><span></span><i>◆</i><span></span></div>
+      <p class="beauty-quote show d2">"She is art in human form."</p>
+      <p class="show d3">Some people stop time just by walking into a room. She is that person for me. Everything about her — the way she smiles, the way she moves — is stunning.</p>
+      <p class="show d3">Real beauty is not just what the eyes can see. It comes from inside. And hers lights up every room she enters.</p>
+
+      <div class="cards show d4">
+        <div class="card">
+          <div class="card-icon"></div>
+          <h4>Her Smile</h4>
+          <p>It stops the world every single time.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"></div>
+          <h4>Her Eyes</h4>
+          <p>Warm, deep, and full of life.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"></div>
+          <h4>Her Grace</h4>
+          <p>Easy and naturally beautiful.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"></div>
+          <h4>Her Light</h4>
+          <p>She makes everything brighter.</p>
+        </div>
+      </div>
+
+      <div class="btns show d4">
+        <a href="#home"    class="btn btn-clear">← Home</a>
+        <a href="#moments" class="btn btn-pink">Moments →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==============================
+     PAGE 3 — MOMENTS
+     ============================== -->
+<section id="moments">
+  <div class="moments-top">
+    <span class="label show">Chapter Three</span>
+    <h2 class="big show d1">Our <em>Moments</em></h2>
+    <div class="line show d2" style="max-width:380px;margin:0 auto">
+      <span></span><i>◆</i><span></span>
+    </div>
+  </div>
+
+  <div class="moments-grid">
+
+    <!-- PHOTO -->
+    <div class="show">
+      <div class="photo">
+        <!-- PUT YOUR THIRD PHOTO HERE — name it photo3.jpg -->
+        <img src="Pic3.jpeg" alt="Our Moment"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="no-img" style="display:none">
+          <div style="font-size:2.5rem;opacity:0.4">📷</div>
+          <span>Add photo3.jpg here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXT -->
+    <div class="moment-words">
+      <h3 class="show">"Every moment with you is a gift."</h3>
+      <p class="show d1">Some days I just look at her and think — how did I get this lucky? Every memory we made together is one I would choose again without thinking twice.</p>
+      <p class="show d1">Even the small and simple moments — a smile, a quiet evening, a laugh — become something special just because she is there.</p>
+
+      <ul class="love-list show d2">
+        <li>
+          <span class="dot">◆</span>
+          <div><strong>The way she laughs</strong>Pure, real, and the most beautiful sound I know.</div>
+        </li>
+        <li>
+          <span class="dot">◆</span>
+          <div><strong>The way she cares</strong>Her heart is big and it shows in everything she does.</div>
+        </li>
+        <li>
+          <span class="dot">◆</span>
+          <div><strong>The way she is just herself</strong>Real, honest, and beautifully her own person.</div>
+        </li>
+        <li>
+          <span class="dot">◆</span>
+          <div><strong>Every day with her</strong>Normal days feel like magic when she is around.</div>
+        </li>
+      </ul>
+
+      <div class="btns show d3">
+        <a href="#beauty" class="btn btn-clear">← Beauty</a>
+        <a href="#world"  class="btn btn-pink">My World →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==============================
+     PAGE 4 — MY WORLD
+     ============================== -->
+<section id="world">
+  <div class="world-grid">
+
+    <!-- TEXT -->
+    <div class="world-words">
+      <span class="label show">Chapter Four</span>
+      <h2 class="big show d1">My <em>World</em></h2>
+      <div class="line show d2"><span></span><i>◆</i><span></span></div>
+      <blockquote class="show d2">"You are my today and all of my tomorrows."</blockquote>
+      <p class="show d3">Before her, life was just normal. Now everything has more colour, more warmth, and more meaning. She is my reason to smile in the morning and my last thought at night.</p>
+      <p class="show d3">She is not just part of my world. She IS my world. My safe place. My biggest adventure. My everything.</p>
+
+      <div class="numbers show d4">
+        <div class="num">
+          <span class="num-big">∞</span>
+          <span class="num-text">Reasons I Love Her</span>
+        </div>
+        <div class="num">
+          <span class="num-big">1</span>
+          <span class="num-text">Only Her</span>
+        </div>
+        <div class="num">
+          <span class="num-big">♥</span>
+          <span class="num-text">Always &amp; Forever</span>
+        </div>
+      </div>
+
+      <div class="btns show d4">
+        <a href="#moments" class="btn btn-clear">← Moments</a>
+        <a href="#forever" class="btn btn-pink">Forever →</a>
+      </div>
+    </div>
+
+    <!-- PHOTO -->
+    <div class="world-pic show d2">
+      <div class="photo">
+        <!-- PUT YOUR FOURTH PHOTO HERE — name it photo4.jpg -->
+        <img src="Pic.jpeg" alt="My World"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="no-img" style="display:none">
+          <div style="font-size:2.5rem;opacity:0.4">📷</div>
+          <span>Add photo4.jpg here</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==============================
+     PAGE 5 — FOREVER
+     ============================== -->
+<section id="forever">
+  <div class="forever-wrap">
+
+    <div class="forever-top">
+      <span class="label show">The Last Chapter</span>
+      <h2 class="big show d1" style="font-size:clamp(3.5rem,6.5vw,6rem)">Forever <em>&amp; Always</em></h2>
+      <div class="line show d2" style="max-width:380px;margin:0 auto">
+        <span></span><i>◆ ◆ ◆</i><span></span>
+      </div>
+    </div>
+
+    <div class="forever-body">
+
+      <!-- PHOTO -->
+      <div class="show">
+        <div class="photo">
+          <!-- PUT YOUR FIFTH PHOTO HERE — name it photo5.jpg -->
+          <img src="Pic5.jpeg" alt="Forever"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="no-img" style="display:none">
+            <div style="font-size:2.5rem;opacity:0.4">📷</div>
+            <span>Add photo5.jpg here</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOVE LETTER -->
+      <div class="letter show d2">
+        <span class="letter-top">✦ A Letter To You ✦</span>
+        <h3>My Dearest Love,</h3>
+        <p>I made this small piece of the internet just for you. Some feelings are too big to keep inside. You need to know, every single day, how wonderful you truly are.</p>
+        <p>The way you smile. The way you see the world. Everything about you fills me with more happiness than I can put into words.</p>
+        <p>You are the best thing that has ever happened to me. This is only the start of our story. I cannot wait to write every chapter with you.</p>
+        <p>I love you — yesterday, today, and every single tomorrow.</p>
+        <span class="letter-sign">Yours, always ♥</span>
+      </div>
+
+    </div>
+
+    <div class="forever-end show">
+      <h3>"And so our story begins — again and again."</h3>
+      <a href="#home" class="btn btn-pink">Back to the Start ♥</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>Made with ♥ — just for you — always</footer>
+
+<script>
+/* NAV: turn solid when you scroll down */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 50);
+
+  /* highlight the right nav link */
+  const ids = ['home','beauty','moments','world','forever'];
+  let current = 'home';
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 180) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('on', a.dataset.s === current);
+  });
+});
+
+/* SCROLL REVEAL: show things as they come into view */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('yes');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.show').forEach(el => observer.observe(el));
+
+/* CLICK EFFECT: a small heart flies up when you click */
+const st = document.createElement('style');
+st.textContent = '@keyframes fly{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-55px)}}';
+document.head.appendChild(st);
+document.addEventListener('click', e => {
+  const h = document.createElement('span');
+  h.textContent = '♥';
+  h.style.cssText = `
+    position:fixed;
+    left:${e.clientX - 8}px;
+    top:${e.clientY - 10}px;
+    color:#d4637a;
+    font-size:18px;
+    pointer-events:none;
+    z-index:9999;
+    animation:fly 0.7s ease forwards;
+  `;
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 700);
+});
+</script>
+</body>
+</html>
